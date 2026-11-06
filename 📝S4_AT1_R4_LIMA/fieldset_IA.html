@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PixelGear - loja premium de PCs gamers, periféricos e setups profissionais.">
+    <title>PixelGear | Premium Gaming</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand-mark">PX</span>
+            <h1>PIXEL<span>GEAR</span></h1>
+        </div>
+
+        <nav aria-label="Navegação principal">
+            <button class="aba ativa" onclick="abrirAba('inicio', this)">Início</button>
+            <button class="aba" onclick="abrirAba('sobre', this)">Sobre</button>
+            <button class="aba" onclick="abrirAba('produtos', this)">Produtos</button>
+            <button class="aba" onclick="abrirAba('setup', this)">Setup</button>
+            <button class="aba" onclick="abrirAba('contato', this)">Contato</button>
+        </nav>
+
+        <div class="topbar-actions">
+            <div class="bonus-badge" title="Seus PixelPoints">
+                <span class="icon">⚡</span>
+                <span id="saldo-pontos">120</span> PTS
+            </div>
+
+            <button class="cart-btn" onclick="toggleCarrinho()" aria-label="Abrir Carrinho de Compras">
+                🛒 <span class="cart-badge" id="cart-count">0</span>
+            </button>
+
+            <a class="topbar-cta" href="#setup" onclick="abrirAba('setup')">Solicitar orçamento</a>
+        </div>
+    </header>
+
+    <main>
+        <section id="inicio" class="conteudo ativa">
+            <div class="hero-grid">
+                <div class="hero-copy">
+                    <p class="destaque">TECNOLOGIA DE PONTOS</p>
+                    <h2>Máxima performance. Design premium. Experiência real.</h2>
+                    <p class="hero-description">
+                        PCs gamers, periféricos e setups premium para quem quer velocidade,
+                        estética impecável e acabamento profissional.
+                    </p>
+
+                    <div class="hero-actions">
+                        <button class="botao" onclick="abrirAba('produtos')">Explorar produtos</button>
+                        <button class="botao botao-secundario" onclick="abrirAba('setup')">Falar com especialista</button>
+                    </div>
+
+                    <div class="stats">
+                        <div>
+                            <strong>+12k</strong>
+                            <span>Clientes atendidos</span>
+                        </div>
+                        <div>
+                            <strong>4.9/5</strong>
+                            <span>Avaliação média</span>
+                        </div>
+                        <div>
+                            <strong>24h</strong>
+                            <span>Resposta rápida</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-panel">
+                    <div class="badge">Mais vendido</div>
+                    <h3>PC Gamer Ultra 2026</h3>
+
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSo-i8dYXEEWd7sTje6YSKxGfGlDqsHI9-JwfSxtbvHjQ&s=10" alt="PC Gamer Ultra">
+
+                    <p>Intel Core i5 | 16 GB RAM | SSD 1 TB | RTX-ready</p>
+
+                    <div class="preco-box">
+                        <span class="old-price">R$ 6.299,90</span>
+                        <strong>R$ 5.499,90</strong>
+                    </div>
+
+                    <div class="panel-actions">
+                        <button class="botao" onclick="adicionarAoCarrinho('p1')">Adicionar ao carrinho</button>
+                        <button class="botao botao-secundario" onclick="abrirModal3D('p1')">🔍 Ver em 3D</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sobre" class="conteudo">
+            <div class="section-heading">
+                <p class="destaque">SOBRE NÓS</p>
+                <h2>Precisão tecnológica e acabamento premium.</h2>
+            </div>
+
+            <p class="lead">
+                Somos especialistas em tecnologia premium para gamers, criadores e profissionais.
+                Unimos performance, design elegante e suporte real em cada etapa da compra.
+            </p>
+
+            <div class="cards">
+                <div class="card">
+                    <div class="icon">01</div>
+                    <h3>Missão</h3>
+                    <p>Entregar equipamentos com alto desempenho, confiabilidade e visual sofisticado.</p>
+                </div>
+
+                <div class="card">
+                    <div class="icon">02</div>
+                    <h3>Visão</h3>
+                    <p>Ser referência em experiências premium de tecnologia no mercado brasileiro.</p>
+                </div>
+
+                <div class="card">
+                    <div class="icon">03</div>
+                    <h3>Valores</h3>
+                    <p>Inovação, transparência, qualidade e atenção real ao cliente.</p>
+                </div>
+            </div>
+
+            <div class="feature-band">
+                <div class="feature-item">
+                    <strong>Entrega expressa</strong>
+                    <span>Envio rápido em todo o Brasil.</span>
+                </div>
+                <div class="feature-item">
+                    <strong>Atendimento humano</strong>
+                    <span>Suporte especializado antes e depois da compra.</span>
+                </div>
+                <div class="feature-item">
+                    <strong>Garantia real</strong>
+                    <span>Qualidade testada e suporte confiável.</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="produtos" class="conteudo">
+            <div class="section-heading">
+                <p class="destaque">PRODUTOS</p>
+                <h2>Equipamentos pensados para performance.</h2>
+            </div>
+
+            <p class="lead">Escolha o setup ideal para jogar, criar, editar ou trabalhar com máxima fluidez.</p>
+
+            <div class="cards products-grid" id="grid-produtos">
+                <div class="card product-card">
+                    <span class="tag">Top</span>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSo-i8dYXEEWd7sTje6YSKxGfGlDqsHI9-JwfSxtbvHjQ&s=10" alt="PC Gamer Ultra">
+                    <h3>PC Gamer Ultra 2026</h3>
+                    <p>Intel Core i5, 16 GB RAM e SSD de alta velocidade.</p>
+                    <h4>R$ 5.499,90</h4>
+                    <p class="points-earn">+549 PixelPoints</p>
+                    <div class="card-buttons">
+                        <button class="botao" onclick="adicionarAoCarrinho('p1')">Comprar</button>
+                        <button class="botao botao-secundario" onclick="abrirModal3D('p1')">3D</button>
+                    </div>
+                </div>
+
+                <div class="card product-card">
+                    <span class="tag">Popular</span>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRw3XVNOMjQ_z188anPhkzzG-Elm03yvtrFmvayc0Z7fw&s=10" alt="Teclado RGB">
+                    <h3>Teclado Mecânico RGB</h3>
+                    <p>Switches responsivos, visual premium e iluminação dinâmica.</p>
+                    <h4>R$ 299,90</h4>
+                    <p class="points-earn">+29 PixelPoints</p>
+                    <div class="card-buttons">
+                        <button class="botao" onclick="adicionarAoCarrinho('p2')">Comprar</button>
+                        <button class="botao botao-secundario" onclick="abrirModal3D('p2')">3D</button>
+                    </div>
+                </div>
+
+                <div class="card product-card">
+                    <span class="tag">Preciso</span>
+                    <img src="https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?w=600" alt="Mouse Gamer">
+                    <h3>Mouse Gamer Ergônomico</h3>
+                    <p>6400 DPI, sensor ultra preciso e conforto de uso prolongado.</p>
+                    <h4>R$ 149,90</h4>
+                    <p class="points-earn">+14 PixelPoints</p>
+                    <div class="card-buttons">
+                        <button class="botao" onclick="adicionarAoCarrinho('p3')">Comprar</button>
+                        <button class="botao botao-secundario" onclick="abrirModal3D('p3')">3D</button>
+                    </div>
+                </div>
+
+                <div class="card product-card">
+                    <span class="tag">Completo</span>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRco0tW-8hg_IFS4eL1_Xt_9FsslOC6e6X2AmLKteJ-BQ&s=10" alt="PC Completo">
+                    <h3>PC Completo Setup</h3>
+                    <p>PC, teclado, mouse e mousepad em uma solução pronta para uso.</p>
+                    <h4>R$ 3.899,90</h4>
+                    <p class="points-earn">+389 PixelPoints</p>
+                    <div class="card-buttons">
+                        <button class="botao" onclick="adicionarAoCarrinho('p4')">Comprar</button>
+                        <button class="botao botao-secundario" onclick="abrirModal3D('p4')">3D</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="setup" class="conteudo">
+            <div class="section-heading">
+                <p class="destaque">MONTE SEU SETUP</p>
+                <h2>Solicite um orçamento personalizado.</h2>
+            </div>
+
+            <form id="formulario" novalidate>
+                <fieldset>
+                    <legend>Dados do cliente</legend>
+
+                    <label for="nome">Nome completo:</label>
+                    <input type="text" id="nome" placeholder="Digite seu nome" required>
+
+                    <label for="email">E-mail:</label>
+                    <input type="email" id="email" placeholder="Digite seu e-mail" required>
+
+                    <label for="telefone">WhatsApp:</label>
+                    <input type="tel" id="telefone" placeholder="(11) 99999-9999" required>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Preferências de compra</legend>
+
+                    <label for="produto">Produto desejado:</label>
+                    <select id="produto" required>
+                        <option value="">Selecione um produto</option>
+                        <option>PC Gamer Ultra 2026</option>
+                        <option>Teclado Mecânico RGB</option>
+                        <option>Mouse Gamer Ergônomico</option>
+                        <option>PC Completo Setup</option>
+                    </select>
+
+                    <p class="label-title">Objetivo da compra:</p>
+
+                    <label class="opcao">
+                        <input type="radio" name="objetivo" value="Jogos" required>
+                        Jogos
+                    </label>
+
+                    <label class="opcao">
+                        <input type="radio" name="objetivo" value="Trabalho">
+                        Trabalho
+                    </label>
+
+                    <label class="opcao">
+                        <input type="radio" name="objetivo" value="Estudos">
+                        Estudos
+                    </label>
+
+                    <label class="label-title">Produtos adicionais:</label>
+
+                    <label class="opcao">
+                        <input type="checkbox" name="adicionais" value="Teclado RGB">
+                        Teclado RGB
+                    </label>
+
+                    <label class="opcao">
+                        <input type="checkbox" name="adicionais" value="Mouse Gamer">
+                        Mouse Gamer
+                    </label>
+
+                    <label class="opcao">
+                        <input type="checkbox" name="adicionais" value="PC Completo">
+                        PC Completo
+                    </label>
+
+                    <label for="observacoes">Observações:</label>
+                    <textarea id="observacoes" rows="4" placeholder="Descreva suas preferências..."></textarea>
+                </fieldset>
+
+                <div class="form-actions">
+                    <button type="submit" class="botao">Enviar solicitação</button>
+                    <button type="reset" class="botao limpar">Limpar</button>
+                </div>
+
+                <p id="mensagem" aria-live="polite"></p>
+            </form>
+        </section>
+
+        <section id="contato" class="conteudo">
+            <div class="section-heading">
+                <p class="destaque">CONTATO</p>
+                <h2>Fale com a nossa equipe.</h2>
+            </div>
+
+            <p class="lead">Atendimento real, rápido e especializado para qualquer dúvida sobre hardware, configuração e compra.</p>
+
+            <div class="cards">
+                <div class="card contact-card">
+                    <h3>WhatsApp</h3>
+                    <p>Atendimento rápido e personalizado.</p>
+                    <a href="https://web.whatsapp.com" target="_blank" rel="noreferrer">Acessar WhatsApp</a>
+                </div>
+
+                <div class="card contact-card">
+                    <h3>Instagram</h3>
+                    <p>Novidades, promoções e lançamentos em tempo real.</p>
+                    <a href="https://www.instagram.com/" target="_blank" rel="noreferrer">Acessar Instagram</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="cart-overlay" id="cart-overlay" onclick="toggleCarrinho()"></div>
+
+    <aside class="cart-drawer" id="cart-drawer" aria-label="Carrinho de Compras">
+        <div class="cart-header">
+            <h3>Seu Carrinho</h3>
+            <button class="cart-close-btn" onclick="toggleCarrinho()">&times;</button>
+        </div>
+
+        <div class="cart-items" id="cart-items-container"></div>
+
+        <div class="cart-footer">
+            <div class="coupon-section">
+                <div class="coupon-input-group">
+                    <input type="text" id="coupon-code" placeholder="Código do cupom" style="text-transform: uppercase;">
+                    <button type="button" class="botao" onclick="aplicarCupom()">Aplicar</button>
+                </div>
+                <p id="coupon-feedback" class="coupon-feedback"></p>
+            </div>
+
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span>Subtotal:</span>
+                    <span id="cart-subtotal">R$ 0,00</span>
+                </div>
+                <div class="summary-row discount-row" id="row-desconto" style="display: none;">
+                    <span>Desconto:</span>
+                    <span id="cart-discount">-R$ 0,00</span>
+                </div>
+                <div class="summary-row total-row">
+                    <span>Total:</span>
+                    <span id="cart-total">R$ 0,00</span>
+                </div>
+                <div class="points-reward-info">
+                    Você acumulará <strong id="cart-points-reward">0</strong> PixelPoints
+                </div>
+            </div>
+
+            <button class="botao btn-checkout" onclick="finalizarCompra()">Finalizar compra</button>
+        </div>
+    </aside>
+
+    <div class="modal-3d-overlay" id="modal-3d" onclick="fecharModal3D(event)">
+        <div class="modal-3d-content">
+            <button class="modal-close-btn" onclick="fecharModal3DDirect()">&times;</button>
+            <h3 id="modal-3d-title">Visualização 3D</h3>
+            <p class="modal-hint">Gire com o mouse e use o scroll para aproximar.</p>
+            <div class="viewer-container" id="viewer-container"></div>
+        </div>
+    </div>
+
+    <footer>
+        <h2>PIXEL<span>GEAR</span></h2>
+        <p>Sempre buscando oferecer o melhor da tecnologia.</p>
+        <small>PixelGear Premium Store • 2026</small>
+    </footer>
+
+    <script>
+        const PRODUTOS = {
+            'p1': {
+                id: 'p1',
+                nome: 'PC Gamer Ultra 2026',
+                preco: 5499.90,
+                imagem: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSo-i8dYXEEWd7sTje6YSKxGfGlDqsHI9-JwfSxtbvHjQ&s=10',
+                model3d: 'https://modelviewer.dev/shared-assets/models/Astronaut.glb'
+            },
+            'p2': {
+                id: 'p2',
+                nome: 'Teclado Mecânico RGB',
+                preco: 299.90,
+                imagem: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRw3XVNOMjQ_z188anPhkzzG-Elm03yvtrFmvayc0Z7fw&s=10',
+                model3d: null
+            },
+            'p3': {
+                id: 'p3',
+                nome: 'Mouse Gamer Ergônomico',
+                preco: 149.90,
+                imagem: 'https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?w=600',
+                model3d: null
+            },
+            'p4': {
+                id: 'p4',
+                nome: 'PC Completo Setup',
+                preco: 3899.90,
+                imagem: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRco0tW-8hg_IFS4eL1_Xt_9FsslOC6e6X2AmLKteJ-BQ&s=10',
+                model3d: 'https://modelviewer.dev/shared-assets/models/Astronaut.glb'
+            }
+        };
+
+        const CUPONS = {
+            'PIXEL10': { tipo: 'percentual', valor: 0.10, valido: true },
+            'PIXEL500': { tipo: 'fixo', valor: 500.00, valido: true },
+            'OFF2024': { tipo: 'percentual', valor: 0.20, valido: false, mensagem: 'Cupom expirado.' }
+        };
+
+        let carrinho = JSON.parse(localStorage.getItem('pixelgear_cart')) || [];
+        let cupomAtivo = null;
+        let pontosUsuario = parseInt(localStorage.getItem('pixelgear_points')) || 120;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            atualizarPontosUI();
+            renderizarCarrinho();
+        });
+
+        function abrirAba(id, botao) {
+            document.querySelectorAll(".conteudo").forEach(secao => secao.classList.remove("ativa"));
+            const secaoAtual = document.getElementById(id);
+            if (secaoAtual) secaoAtual.classList.add("ativa");
+
+            document.querySelectorAll(".aba").forEach(aba => aba.classList.remove("ativa"));
+            if (botao) {
+                botao.classList.add("ativa");
+            } else {
+                document.querySelectorAll(".aba").forEach(aba => {
+                    if (aba.getAttribute("onclick") && aba.getAttribute("onclick").includes("'" + id + "'")) {
+                        aba.classList.add("ativa");
+                    }
+                });
+            }
+
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function toggleCarrinho() {
+            const drawer = document.getElementById('cart-drawer');
+            const overlay = document.getElementById('cart-overlay');
+            if (drawer && overlay) {
+                drawer.classList.toggle('open');
+                overlay.classList.toggle('open');
+            }
+        }
+
+        function adicionarAoCarrinho(idProduto) {
+            const produto = PRODUTOS[idProduto];
+            if (!produto) return;
+
+            const itemExistente = carrinho.find(item => item.id === idProduto);
+            if (itemExistente) {
+                itemExistente.quantidade++;
+            } else {
+                carrinho.push({ ...produto, quantidade: 1 });
+            }
+
+            salvarECarregarCarrinho();
+            toggleCarrinho();
+        }
+
+        function alterarQuantidade(idProduto, delta) {
+            const item = carrinho.find(item => item.id === idProduto);
+            if (!item) return;
+
+            item.quantidade += delta;
+            if (item.quantidade <= 0) {
+                carrinho = carrinho.filter(i => i.id !== idProduto);
+            }
+
+            salvarECarregarCarrinho();
+        }
+
+        function removerDoCarrinho(idProduto) {
+            carrinho = carrinho.filter(i => i.id !== idProduto);
+            salvarECarregarCarrinho();
+        }
+
+        function salvarECarregarCarrinho() {
+            localStorage.setItem('pixelgear_cart', JSON.stringify(carrinho));
+            renderizarCarrinho();
+        }
+
+        function renderizarCarrinho() {
+            const container = document.getElementById('cart-items-container');
+            const totalItens = carrinho.reduce((sum, item) => sum + item.quantidade, 0);
+            document.getElementById('cart-count').textContent = totalItens;
+
+            if (carrinho.length === 0) {
+                container.innerHTML = '<p class=\"cart-empty\">Seu carrinho está vazio.</p>';
+                atualizarTotais(0);
+                return;
+            }
+
+            let subtotal = 0;
+            container.innerHTML = carrinho.map(item => {
+                const itemTotal = item.preco * item.quantidade;
+                subtotal += itemTotal;
+
+                return `
+                    <div class="cart-item">
+                        <img src="${item.imagem}" alt="${item.nome}">
+                        <div class="cart-item-details">
+                            <h4>${item.nome}</h4>
+                            <p class="cart-item-price">R$ ${item.preco.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</p>
+                            <div class="cart-item-controls">
+                                <button onclick="alterarQuantidade('${item.id}', -1)">-</button>
+                                <span>${item.quantidade}</span>
+                                <button onclick="alterarQuantidade('${item.id}', 1)">+</button>
+                                <button class="btn-remove" onclick="removerDoCarrinho('${item.id}')">Excluir</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            atualizarTotais(subtotal);
+        }
+
+        function aplicarCupom() {
+            const input = document.getElementById('coupon-code');
+            const feedback = document.getElementById('coupon-feedback');
+            const codigo = input.value.trim().toUpperCase();
+
+            if (!codigo) {
+                feedback.textContent = 'Digite um código de cupom.';
+                feedback.className = 'coupon-feedback error';
+                return;
+            }
+
+            if (CUPONS[codigo]) {
+                const cupom = CUPONS[codigo];
+
+                if (!cupom.valido) {
+                    feedback.textContent = cupom.mensagem || 'Cupom inválido ou expirado.';
+                    feedback.className = 'coupon-feedback error';
+                    cupomAtivo = null;
+                    renderizarCarrinho();
+                    return;
+                }
+
+                cupomAtivo = { codigo, ...cupom };
+                feedback.textContent = `Cupom ${codigo} aplicado com sucesso!`;
+                feedback.className = 'coupon-feedback success';
+            } else {
+                feedback.textContent = 'Cupom não encontrado.';
+                feedback.className = 'coupon-feedback error';
+                cupomAtivo = null;
+            }
+
+            renderizarCarrinho();
+        }
+
+        function atualizarTotais(subtotal) {
+            let desconto = 0;
+
+            if (cupomAtivo && subtotal > 0) {
+                if (cupomAtivo.tipo === 'percentual') {
+                    desconto = subtotal * cupomAtivo.valor;
+                } else if (cupomAtivo.tipo === 'fixo') {
+                    desconto = Math.min(subtotal, cupomAtivo.valor);
+                }
+            }
+
+            const total = Math.max(0, subtotal - desconto);
+            const pontosGanhos = Math.floor(total / 10);
+
+            document.getElementById('cart-subtotal').textContent = `R$ ${subtotal.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`;
+
+            const rowDesconto = document.getElementById('row-desconto');
+            if (desconto > 0) {
+                rowDesconto.style.display = 'flex';
+                document.getElementById('cart-discount').textContent = `-R$ ${desconto.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`;
+            } else {
+                rowDesconto.style.display = 'none';
+            }
+
+            document.getElementById('cart-total').textContent = `R$ ${total.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`;
+            document.getElementById('cart-points-reward').textContent = pontosGanhos;
+        }
+
+        function atualizarPontosUI() {
+            document.getElementById('saldo-pontos').textContent = pontosUsuario;
+        }
+
+        function finalizarCompra() {
+            if (carrinho.length === 0) {
+                alert("Seu carrinho está vazio!");
+                return;
+            }
+
+            const subtotal = carrinho.reduce((sum, item) => sum + (item.preco * item.quantidade), 0);
+            let desconto = 0;
+
+            if (cupomAtivo) {
+                desconto = cupomAtivo.tipo === 'percentual'
+                    ? subtotal * cupomAtivo.valor
+                    : Math.min(subtotal, cupomAtivo.valor);
+            }
+
+            const total = Math.max(0, subtotal - desconto);
+            const pontosNovos = Math.floor(total / 10);
+
+            pontosUsuario += pontosNovos;
+            localStorage.setItem('pixelgear_points', pontosUsuario);
+            atualizarPontosUI();
+
+            alert(`Compra realizada com sucesso!\nVocê acumulou +${pontosNovos} PixelPoints!\nNovo saldo: ${pontosUsuario} PTS.`);
+
+            carrinho = [];
+            cupomAtivo = null;
+            document.getElementById('coupon-code').value = '';
+            document.getElementById('coupon-feedback').textContent = '';
+            localStorage.setItem('pixelgear_cart', JSON.stringify(carrinho));
+            renderizarCarrinho();
+            toggleCarrinho();
+        }
+
+        function abrirModal3D(idProduto) {
+            const produto = PRODUTOS[idProduto];
+            if (!produto) return;
+
+            document.getElementById('modal-3d-title').textContent = produto.nome;
+            const container = document.getElementById('viewer-container');
+
+            if (produto.model3d) {
+                container.innerHTML = `
+                    <model-viewer
+                        src="${produto.model3d}"
+                        poster="${produto.imagem}"
+                        alt="${produto.nome}"
+                        auto-rotate
+                        camera-controls
+                        touch-action="pan-y"
+                        shadow-intensity="1">
+                    </model-viewer>
+                `;
+            } else {
+                container.innerHTML = `
+                    <div class="fallback-3d">
+                        <img src="${produto.imagem}" alt="${produto.nome}">
+                        <p class="fallback-note">Modelo 3D indisponível para este item. Exibindo visualização em alta definição.</p>
+                    </div>
+                `;
+            }
+
+            document.getElementById('modal-3d').classList.add('open');
+        }
+
+        function fecharModal3D(event) {
+            if (event.target.id === 'modal-3d') {
+                fecharModal3DDirect();
+            }
+        }
+
+        function fecharModal3DDirect() {
+            document.getElementById('modal-3d').classList.remove('open');
+            document.getElementById('viewer-container').innerHTML = '';
+        }
+
+        function selecionarProduto(nome) {
+            abrirAba("setup");
+            const campoProduto = document.getElementById("produto");
+            if (campoProduto) {
+                campoProduto.value = nome;
+                campoProduto.focus();
+            }
+        }
+
+        document.getElementById("formulario").addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const nome = document.getElementById("nome").value.trim();
+            const produto = document.getElementById("produto").value;
+            const email = document.getElementById("email").value.trim();
+            const telefone = document.getElementById("telefone").value.trim();
+            const objetivo = document.querySelector('input[name="objetivo"]:checked');
+
+            if (!nome || !produto || !email || !telefone || !objetivo) {
+                document.getElementById("mensagem").textContent = "Preencha todos os campos obrigatórios antes de enviar.";
+                document.getElementById("mensagem").style.color = "#ffb703";
+                return;
+            }
+
+            document.getElementById("mensagem").textContent = `Obrigado, ${nome}! Sua solicitação foi enviada com sucesso.`;
+            document.getElementById("mensagem").style.color = "#35c8ff";
+            this.reset();
+        });
+    </script>
+</body>
+
+</html>
