@@ -1,0 +1,64 @@
+
+body {
+    background-color: #080D1A;
+    color: white;
+    font-family: Arial, sans-serif;
+    margin: 20px;
+}
+
+.lista-categoria {
+    background-color: #101B33;
+    color: #2196F3;
+    text-align: center;
+    padding: 20px;
+}
+
+#secao-listas {
+    background-color: #101B33;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+h2, h3 {
+    color: #2196F3;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background-color: #0756A5;
+    color: white;
+}
+
+td, th {
+    border: 1px solid #2196F3;
+    padding: 10px;
+}
+
+input, select, textarea {
+    padding: 8px;
+    margin-top: 5px;
+    background-color: #080D1A;
+    color: white;
+    border: 1px solid #2196F3;
+}
+
+button {
+    background-color: #0756A5;
+    color: white;
+    padding: 10px;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #2196F3;
+}
+
+#rodape-principal {
+    text-align: center;
+    color: #94A3B8;
+}
