@@ -1,0 +1,38 @@
+
+body {
+    font-family: Arial;
+    background-color: white;
+}
+
+h1 {
+    background-color: blue;
+    color: white;
+    text-align: center;
+}
+
+h2 {
+    color: blue;
+}
+
+img {
+    width: 120px;
+}
+
+fieldset {
+    background-color: lightgray;
+}
+
+button {
+    background-color: green;
+    color: white;
+}
+
+table {
+    background-color: lightgray;
+}
+
+footer {
+    background-color: blue;
+    color: white;
+    text-align: center;
+}
